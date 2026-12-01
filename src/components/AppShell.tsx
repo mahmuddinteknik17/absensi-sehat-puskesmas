@@ -9,6 +9,7 @@ import {
   CalendarCheck,
   Thermometer,
   BriefcaseBusiness,
+  CalendarPlus,
   Settings,
   LogOut,
   Menu,
@@ -37,6 +38,7 @@ const NAV: NavItem[] = [
   { to: "/tugas-luar", label: "Tugas Luar", icon: BriefcaseBusiness },
   { to: "/pegawai", label: "Pegawai", icon: Users, adminOnly: true },
   { to: "/hari-libur", label: "Hari Libur", icon: CalendarDays, adminOnly: true },
+  { to: "/lupa-absen", label: "Lupa Absen", icon: CalendarPlus, adminOnly: true },
   { to: "/pengaturan", label: "Pengaturan", icon: Settings, adminOnly: true, mobile: true },
 ];
 

@@ -35,6 +35,22 @@ export const Route = createFileRoute("/.lovable/oauth/consent")({
     return data;
   },
   component: Consent,
+  head: () => ({
+    meta: [
+      { title: "Persetujuan Aplikasi — SIPASTI" },
+      {
+        name: "description",
+        content: "Tinjau dan setujui akses aplikasi pihak ketiga ke akun SIPASTI Anda.",
+      },
+      { property: "og:title", content: "Persetujuan Aplikasi — SIPASTI" },
+      {
+        property: "og:description",
+        content: "Kelola persetujuan akses aplikasi ke akun SIPASTI.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   errorComponent: ({ error }) => (
     <main className="grid min-h-screen place-items-center bg-primary-soft px-4">
       <div className="max-w-md rounded-2xl bg-card p-6 text-center shadow-[var(--shadow-soft)]">

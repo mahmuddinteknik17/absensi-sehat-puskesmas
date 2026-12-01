@@ -21,3 +21,9 @@ describe("Tugas Luar attendance recap", () => {
     expect(getRecapStatusCode("tugas_luar")).toBe("TL");
   });
 });
+
+describe("manual attendance recap", () => {
+  it("exports a manually recorded presence with the H status code", () => {
+    expect(getRecapStatusCode("hadir")).toBe("H");
+  });
+});

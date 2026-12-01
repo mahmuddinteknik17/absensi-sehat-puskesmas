@@ -15,6 +15,13 @@ export const Route = createFileRoute("/_authenticated/hari-libur")({
     meta: [
       { title: "Hari Libur — SIPASTI" },
       { name: "description", content: "Kelola daftar hari libur." },
+      { property: "og:title", content: "Hari Libur — SIPASTI" },
+      {
+        property: "og:description",
+        content: "Kelola tanggal libur yang menutup jadwal absensi apel.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });

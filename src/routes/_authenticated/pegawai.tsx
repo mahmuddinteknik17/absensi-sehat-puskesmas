@@ -19,6 +19,13 @@ export const Route = createFileRoute("/_authenticated/pegawai")({
     meta: [
       { title: "Master Pegawai — SIPASTI" },
       { name: "description", content: "Kelola data pegawai UPT Puskesmas Pasar Sabtu." },
+      { property: "og:title", content: "Master Pegawai — SIPASTI" },
+      {
+        property: "og:description",
+        content: "Kelola daftar dan informasi pegawai UPT Puskesmas Pasar Sabtu.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });

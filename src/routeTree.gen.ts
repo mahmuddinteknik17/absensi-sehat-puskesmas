@@ -20,6 +20,7 @@ import { Route as AuthenticatedDashboardRouteImport } from './routes/_authentica
 import { Route as AuthenticatedHariCutiRouteImport } from './routes/_authenticated/hari-cuti'
 import { Route as AuthenticatedHariLiburRouteImport } from './routes/_authenticated/hari-libur'
 import { Route as AuthenticatedHariSakitRouteImport } from './routes/_authenticated/hari-sakit'
+import { Route as AuthenticatedLupaAbsenRouteImport } from './routes/_authenticated/lupa-absen'
 import { Route as AuthenticatedPegawaiRouteImport } from './routes/_authenticated/pegawai'
 import { Route as AuthenticatedPengaturanRouteImport } from './routes/_authenticated/pengaturan'
 import { Route as AuthenticatedRiwayatRouteImport } from './routes/_authenticated/riwayat'
@@ -83,6 +84,11 @@ const AuthenticatedHariSakitRoute = AuthenticatedHariSakitRouteImport.update({
   path: '/hari-sakit',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedLupaAbsenRoute = AuthenticatedLupaAbsenRouteImport.update({
+  id: '/lupa-absen',
+  path: '/lupa-absen',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedPegawaiRoute = AuthenticatedPegawaiRouteImport.update({
   id: '/pegawai',
   path: '/pegawai',
@@ -126,6 +132,7 @@ export interface FileRoutesByFullPath {
   '/hari-cuti': typeof AuthenticatedHariCutiRoute
   '/hari-libur': typeof AuthenticatedHariLiburRoute
   '/hari-sakit': typeof AuthenticatedHariSakitRoute
+  '/lupa-absen': typeof AuthenticatedLupaAbsenRoute
   '/pegawai': typeof AuthenticatedPegawaiRoute
   '/pengaturan': typeof AuthenticatedPengaturanRoute
   '/riwayat': typeof AuthenticatedRiwayatRoute
@@ -144,6 +151,7 @@ export interface FileRoutesByTo {
   '/hari-cuti': typeof AuthenticatedHariCutiRoute
   '/hari-libur': typeof AuthenticatedHariLiburRoute
   '/hari-sakit': typeof AuthenticatedHariSakitRoute
+  '/lupa-absen': typeof AuthenticatedLupaAbsenRoute
   '/pegawai': typeof AuthenticatedPegawaiRoute
   '/pengaturan': typeof AuthenticatedPengaturanRoute
   '/riwayat': typeof AuthenticatedRiwayatRoute
@@ -164,6 +172,7 @@ export interface FileRoutesById {
   '/_authenticated/hari-cuti': typeof AuthenticatedHariCutiRoute
   '/_authenticated/hari-libur': typeof AuthenticatedHariLiburRoute
   '/_authenticated/hari-sakit': typeof AuthenticatedHariSakitRoute
+  '/_authenticated/lupa-absen': typeof AuthenticatedLupaAbsenRoute
   '/_authenticated/pegawai': typeof AuthenticatedPegawaiRoute
   '/_authenticated/pengaturan': typeof AuthenticatedPengaturanRoute
   '/_authenticated/riwayat': typeof AuthenticatedRiwayatRoute
@@ -184,6 +193,7 @@ export interface FileRouteTypes {
     | '/hari-cuti'
     | '/hari-libur'
     | '/hari-sakit'
+    | '/lupa-absen'
     | '/pegawai'
     | '/pengaturan'
     | '/riwayat'
@@ -202,6 +212,7 @@ export interface FileRouteTypes {
     | '/hari-cuti'
     | '/hari-libur'
     | '/hari-sakit'
+    | '/lupa-absen'
     | '/pegawai'
     | '/pengaturan'
     | '/riwayat'
@@ -221,6 +232,7 @@ export interface FileRouteTypes {
     | '/_authenticated/hari-cuti'
     | '/_authenticated/hari-libur'
     | '/_authenticated/hari-sakit'
+    | '/_authenticated/lupa-absen'
     | '/_authenticated/pegawai'
     | '/_authenticated/pengaturan'
     | '/_authenticated/riwayat'
@@ -319,6 +331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedHariSakitRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/lupa-absen': {
+      id: '/_authenticated/lupa-absen'
+      path: '/lupa-absen'
+      fullPath: '/lupa-absen'
+      preLoaderRoute: typeof AuthenticatedLupaAbsenRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/pegawai': {
       id: '/_authenticated/pegawai'
       path: '/pegawai'
@@ -370,6 +389,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedHariCutiRoute: typeof AuthenticatedHariCutiRoute
   AuthenticatedHariLiburRoute: typeof AuthenticatedHariLiburRoute
   AuthenticatedHariSakitRoute: typeof AuthenticatedHariSakitRoute
+  AuthenticatedLupaAbsenRoute: typeof AuthenticatedLupaAbsenRoute
   AuthenticatedPegawaiRoute: typeof AuthenticatedPegawaiRoute
   AuthenticatedPengaturanRoute: typeof AuthenticatedPengaturanRoute
   AuthenticatedRiwayatRoute: typeof AuthenticatedRiwayatRoute
@@ -382,6 +402,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedHariCutiRoute: AuthenticatedHariCutiRoute,
   AuthenticatedHariLiburRoute: AuthenticatedHariLiburRoute,
   AuthenticatedHariSakitRoute: AuthenticatedHariSakitRoute,
+  AuthenticatedLupaAbsenRoute: AuthenticatedLupaAbsenRoute,
   AuthenticatedPegawaiRoute: AuthenticatedPegawaiRoute,
   AuthenticatedPengaturanRoute: AuthenticatedPengaturanRoute,
   AuthenticatedRiwayatRoute: AuthenticatedRiwayatRoute,

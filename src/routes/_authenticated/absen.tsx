@@ -20,6 +20,13 @@ export const Route = createFileRoute("/_authenticated/absen")({
         name: "description",
         content: "Lakukan absensi apel berbasis lokasi (GPS).",
       },
+      { property: "og:title", content: "Absensi Apel — SIPASTI" },
+      {
+        property: "og:description",
+        content: "Catat kehadiran apel pegawai UPT Puskesmas Pasar Sabtu.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });

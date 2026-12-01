@@ -25,6 +25,13 @@ export const Route = createFileRoute("/auth")({
         name: "description",
         content: "Masuk ke SIPASTI untuk melakukan absensi apel pegawai.",
       },
+      { property: "og:title", content: "Masuk — SIPASTI UPT Puskesmas Pasar Sabtu" },
+      {
+        property: "og:description",
+        content: "Masuk ke sistem absensi apel pegawai UPT Puskesmas Pasar Sabtu.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });

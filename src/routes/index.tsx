@@ -5,6 +5,22 @@ import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/")({
   ssr: false,
+  head: () => ({
+    meta: [
+      { title: "SIPASTI — UPT Puskesmas Pasar Sabtu" },
+      {
+        name: "description",
+        content: "Sistem informasi absensi apel pegawai UPT Puskesmas Pasar Sabtu.",
+      },
+      { property: "og:title", content: "SIPASTI — UPT Puskesmas Pasar Sabtu" },
+      {
+        property: "og:description",
+        content: "Sistem informasi absensi apel pegawai UPT Puskesmas Pasar Sabtu.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   beforeLoad: async () => {
     const { data } = await supabase.auth.getSession();
     if (data.session) throw redirect({ to: "/dashboard" });

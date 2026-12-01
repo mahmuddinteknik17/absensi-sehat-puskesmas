@@ -14,6 +14,13 @@ export const Route = createFileRoute("/_authenticated/pengaturan")({
     meta: [
       { title: "Pengaturan — SIPASTI" },
       { name: "description", content: "Pengaturan lokasi kantor, radius, dan jam absensi." },
+      { property: "og:title", content: "Pengaturan Absensi — SIPASTI" },
+      {
+        property: "og:description",
+        content: "Atur lokasi kantor, radius, dan waktu pelaksanaan absensi apel.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });

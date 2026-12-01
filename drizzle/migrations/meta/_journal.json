@@ -22,6 +22,13 @@
       "when": 1794368438566,
       "tag": "0002_allow_tugas_luar_periods",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796095670873,
+      "tag": "0003_admin_manual_attendance",
+      "breakpoints": true
     }
   ]
 }

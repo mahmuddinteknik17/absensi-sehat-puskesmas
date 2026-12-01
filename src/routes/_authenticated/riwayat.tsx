@@ -26,6 +26,13 @@ export const Route = createFileRoute("/_authenticated/riwayat")({
     meta: [
       { title: "Rekap Absensi — SIPASTI" },
       { name: "description", content: "Rekap matriks absensi apel pagi pegawai." },
+      { property: "og:title", content: "Rekap Absensi — SIPASTI" },
+      {
+        property: "og:description",
+        content: "Lihat rekap matriks kehadiran apel pagi pegawai per tanggal.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });
