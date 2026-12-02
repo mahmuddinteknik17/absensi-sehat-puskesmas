@@ -22,6 +22,7 @@ export type Database = {
           updated_at: string
           updated_by: string
         }
+        ComputedFields: never
         Insert: {
           file_name: string
           id?: number
@@ -53,6 +54,7 @@ export type Database = {
           tanggal: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           akurasi?: number | null
           created_at?: string
@@ -91,6 +93,7 @@ export type Database = {
           nama: string
           tanggal: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -118,6 +121,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -151,6 +155,7 @@ export type Database = {
           updated_at: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -186,6 +191,7 @@ export type Database = {
           radius_meter: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           alamat?: string | null
           batas_terlambat?: string
@@ -219,6 +225,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

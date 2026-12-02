@@ -1,5 +1,9 @@
 import { describe, expect, it } from "bun:test";
-import { hasPeriodOnDate, getRecapStatusCode } from "./attendance-recap";
+import {
+  canRecordManualApelAttendance,
+  hasPeriodOnDate,
+  getRecapStatusCode,
+} from "./attendance-recap";
 
 describe("Tugas Luar attendance recap", () => {
   it("recognizes each date inside a recorded Tugas Luar period", () => {
@@ -25,5 +29,15 @@ describe("Tugas Luar attendance recap", () => {
 describe("manual attendance recap", () => {
   it("exports a manually recorded presence with the H status code", () => {
     expect(getRecapStatusCode("hadir")).toBe("H");
+  });
+
+  it("allows a scheduled Tuesday that is not a holiday", () => {
+    expect(canRecordManualApelAttendance("2026-12-01", "2026-12-01", [])).toBe(true);
+  });
+
+  it("rejects Friday, admin holidays, and future dates", () => {
+    expect(canRecordManualApelAttendance("2026-12-04", "2026-12-07", [])).toBe(false);
+    expect(canRecordManualApelAttendance("2026-12-01", "2026-12-07", ["2026-12-01"])).toBe(false);
+    expect(canRecordManualApelAttendance("2026-12-02", "2026-12-01", [])).toBe(false);
   });
 });

@@ -29,6 +29,13 @@
       "when": 1796095670873,
       "tag": "0003_admin_manual_attendance",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796177783737,
+      "tag": "0004_restrict_self_attendance_manual_marker",
+      "breakpoints": true
     }
   ]
 }

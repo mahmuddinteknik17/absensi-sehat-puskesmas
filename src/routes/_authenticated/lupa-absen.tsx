@@ -17,7 +17,11 @@ import {
 } from "@/components/ui/select";
 import { supabase } from "@/integrations/supabase/client";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
-import { getRecapStatusCode } from "@/lib/attendance-recap";
+import {
+  canRecordManualApelAttendance,
+  getRecapStatusCode,
+  isApelScheduleDate,
+} from "@/lib/attendance-recap";
 
 export const Route = createFileRoute("/_authenticated/lupa-absen")({
   component: LupaAbsenPage,
@@ -100,8 +104,13 @@ function LupaAbsenPage() {
 
   const selectedDate = parseISO(tanggal);
   const isValidDate = !Number.isNaN(selectedDate.getTime());
-  const isApelDate = isValidDate && selectedDate.getDay() >= 1 && selectedDate.getDay() <= 4;
+  const isApelDate = isValidDate && isApelScheduleDate(tanggal);
   const isFutureDate = tanggal > today;
+  const isManualDateAllowed = canRecordManualApelAttendance(
+    tanggal,
+    today,
+    holiday ? [tanggal] : [],
+  );
   const blockedReason = !isApelDate
     ? "Absensi apel hanya dijadwalkan pada hari Senin sampai Kamis."
     : isFutureDate
@@ -113,7 +122,7 @@ function LupaAbsenPage() {
   const save = useMutation({
     mutationFn: async () => {
       if (!isAdmin) throw new Error("Menu ini hanya dapat digunakan oleh admin.");
-      if (!pegawaiId || blockedReason || recordedIds.has(pegawaiId)) {
+      if (!pegawaiId || blockedReason || !isManualDateAllowed || recordedIds.has(pegawaiId)) {
         throw new Error("Pilih tanggal dan pegawai yang belum memiliki catatan absensi.");
       }
 
@@ -182,6 +191,7 @@ function LupaAbsenPage() {
     !isLoading &&
     !save.isPending &&
     !blockedReason &&
+    isManualDateAllowed &&
     !!pegawaiId &&
     eligiblePegawai.some((person) => person.id === pegawaiId);
 

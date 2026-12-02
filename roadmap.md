@@ -4,4 +4,5 @@
 - [x] Add an admin-managed current apel schedule photo and show it on all employee dashboards.
 - [x] Replace the employee dashboard's recent attendance list with the schedule photo.
 - [x] Add a Tugas Luar menu for recording periods and show Tugas Luar / TL in the attendance recap and Excel export.
-- [ ] Add an admin-only Lupa Absen menu to record forgotten attendance by employee and date, reflected as Hadir / H.
+- [x] Add an admin-only Lupa Absen menu to record forgotten attendance by employee and date, reflected as Hadir / H.
+- [ ] Verify manual save and recap read-back in the preview using an admin session (waiting for admin sign-in).

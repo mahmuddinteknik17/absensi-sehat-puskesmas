@@ -17,6 +17,22 @@ export type LeavePeriod = {
   jenis: string;
 };
 
+export function isApelScheduleDate(isoDate: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return false;
+  const date = new Date(`${isoDate}T00:00:00`);
+  if (Number.isNaN(date.getTime())) return false;
+  const weekday = date.getDay();
+  return weekday >= 1 && weekday <= 4;
+}
+
+export function canRecordManualApelAttendance(
+  isoDate: string,
+  today: string,
+  holidayDates: readonly string[],
+): boolean {
+  return isApelScheduleDate(isoDate) && isoDate <= today && !holidayDates.includes(isoDate);
+}
+
 export function hasPeriodOnDate(
   periods: readonly LeavePeriod[],
   userId: string,
