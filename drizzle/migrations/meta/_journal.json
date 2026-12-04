@@ -36,6 +36,13 @@
       "when": 1796177783737,
       "tag": "0004_restrict_self_attendance_manual_marker",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796395387829,
+      "tag": "0005_limit_admin_manual_attendance_to_hadir",
+      "breakpoints": true
     }
   ]
 }
